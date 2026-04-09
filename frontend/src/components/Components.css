@@ -1,0 +1,184 @@
+/* Component-specific styles */
+
+/* Market Status Badge */
+.market-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.market-status-badge.large .badge {
+  font-size: 1rem;
+  padding: 8px 20px;
+}
+
+.confidence-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Price Card */
+.price-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.price-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.price-card-bullish::before {
+  background: var(--gradient-bullish);
+  box-shadow: 0 0 15px var(--green-glow);
+}
+
+.price-card-bearish::before {
+  background: var(--gradient-bearish);
+  box-shadow: 0 0 15px var(--red-glow);
+}
+
+.price-card-lateral::before {
+  background: var(--gradient-lateral);
+}
+
+.price-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.price-symbol-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-type-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.price-type-dot[data-type="crypto"] { background: var(--purple); }
+.price-type-dot[data-type="stock"] { background: var(--blue); }
+.price-type-dot[data-type="forex"] { background: var(--cyan); }
+
+.price-symbol {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.price-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+}
+
+.price-change {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Prediction Bar */
+.prediction-bar-container {
+  width: 100%;
+}
+
+.prediction-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  margin-bottom: 6px;
+}
+
+.prediction-segment {
+  transition: width var(--transition-slow);
+  min-width: 2px;
+}
+
+.prediction-segment.up {
+  background: var(--green);
+  border-radius: 4px 0 0 4px;
+}
+
+.prediction-segment.lateral {
+  background: var(--yellow);
+}
+
+.prediction-segment.down {
+  background: var(--red);
+  border-radius: 0 4px 4px 0;
+}
+
+.prediction-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Stat Card */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.stat-card-green::before { background: var(--green); }
+.stat-card-red::before { background: var(--red); }
+.stat-card-blue::before { background: var(--blue); }
+.stat-card-purple::before { background: var(--purple); }
+.stat-card-yellow::before { background: var(--yellow); }
+
+.stat-icon {
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-subtext {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}

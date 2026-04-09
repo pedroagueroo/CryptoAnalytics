@@ -1,0 +1,208 @@
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dashboard-section {
+  margin-bottom: 36px;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title span {
+  font-size: 1.2rem;
+}
+
+/* Top Movers */
+.top-mover-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.top-mover-card.gainer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 3px;
+  background: var(--green);
+}
+
+.top-mover-card.loser::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 3px;
+  background: var(--red);
+}
+
+.top-mover-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.top-mover-symbol {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.top-mover-change {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  margin-left: auto;
+}
+
+/* Predictions Grid */
+.predictions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.prediction-card {
+  padding: 20px;
+}
+
+.prediction-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1200px) {
+  .predictions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .predictions-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-header {
+    flex-direction: column;
+  }
+}
+
+/* ===== LIVE PRICE ANIMATIONS ===== */
+
+/* Flash green when price goes up */
+.flash-up {
+  animation: flashUp 0.4s ease-out;
+}
+
+@keyframes flashUp {
+  0% { box-shadow: inset 0 0 0 1px var(--green), 0 0 20px rgba(16, 185, 129, 0.3); }
+  100% { box-shadow: none; }
+}
+
+/* Flash red when price goes down */
+.flash-down {
+  animation: flashDown 0.4s ease-out;
+}
+
+@keyframes flashDown {
+  0% { box-shadow: inset 0 0 0 1px var(--red), 0 0 20px rgba(239, 68, 68, 0.3); }
+  100% { box-shadow: none; }
+}
+
+/* Price value transition */
+.price-value {
+  transition: color 0.3s ease;
+}
+
+.flash-up .price-value {
+  color: var(--green) !important;
+}
+
+.flash-down .price-value {
+  color: var(--red) !important;
+}
+
+/* Live dot indicator */
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  margin-left: 4px;
+}
+
+/* Live meta row (24h High/Low) */
+.price-live-meta {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* WebSocket status badge */
+.ws-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ws-connected {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.ws-disconnected {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.ws-label {
+  color: var(--green);
+}
+
+.ws-disconnected .ws-label {
+  color: var(--red);
+}
+
+.status-dot.offline {
+  background: var(--red);
+}
+
+/* EN VIVO section tag */
+.section-live-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 2px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.08em;
+  animation: liveGlow 2s ease-in-out infinite;
+}
+
+@keyframes liveGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+

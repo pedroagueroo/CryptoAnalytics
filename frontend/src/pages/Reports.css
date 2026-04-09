@@ -1,0 +1,113 @@
+.report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.report-section {
+  margin-bottom: 20px;
+  padding: 24px;
+}
+
+.report-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 16px;
+}
+
+.report-text {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+.report-highlight {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.report-risks {
+  border-left: 3px solid var(--yellow);
+}
+
+.report-insight {
+  border-left: 3px solid var(--blue);
+}
+
+/* Opportunities */
+.opportunities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.opportunity-card {
+  padding: 20px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.opportunity-card.opp-long {
+  border-top: 2px solid var(--green);
+}
+
+.opportunity-card.opp-short {
+  border-top: 2px solid var(--red);
+}
+
+.opp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.opp-symbol {
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.opp-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.opp-details > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.opp-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.opp-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opp-reason {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .opportunities-grid {
+    grid-template-columns: 1fr;
+  }
+  .report-header {
+    flex-direction: column;
+  }
+}

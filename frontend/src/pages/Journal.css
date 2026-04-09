@@ -1,0 +1,22 @@
+.journal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.journal-form {
+  border-top: 3px solid var(--green);
+}
+
+.journal-section {
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .journal-header {
+    flex-direction: column;
+  }
+}

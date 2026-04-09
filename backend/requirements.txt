@@ -1,0 +1,26 @@
+# Framework
+fastapi==0.111.0
+uvicorn==0.30.1
+
+# Database
+sqlalchemy==2.0.31
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# Scheduler
+apscheduler==3.10.4
+
+# HTTP requests (APIs externas)
+httpx==0.27.0
+
+# Data & Analysis
+pandas==2.2.2
+numpy==1.26.4
+yfinance==0.2.40
+
+# Environment
+python-dotenv==1.0.1
+
+# Validation (ya viene con FastAPI pero lo explicito)
+pydantic==2.7.4
+pydantic-settings==2.3.4
